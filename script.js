@@ -1,33 +1,35 @@
-/* Small progressive enhancements for the SOULDATE landing page. */
-(() => {
-  const menuButton = document.querySelector(".menu-toggle");
-  const nav = document.querySelector("#primary-nav");
+// Official SoulDate social profile URLs.
+const SOCIAL_LINKS = {
+  instagram: "https://www.instagram.com/souldate.io/",
+  threads: "https://www.threads.com/@souldate.io"
+};
 
-  if (menuButton && nav) {
-    menuButton.addEventListener("click", () => {
-      const isOpen = menuButton.getAttribute("aria-expanded") === "true";
-      menuButton.setAttribute("aria-expanded", String(!isOpen));
-      menuButton.setAttribute("aria-label", isOpen ? "Open navigation" : "Close navigation");
-      nav.classList.toggle("is-open", !isOpen);
-    });
-
-    nav.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        menuButton.setAttribute("aria-expanded", "false");
-        menuButton.setAttribute("aria-label", "Open navigation");
-        nav.classList.remove("is-open");
-      });
-    });
-
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") {
-        menuButton.setAttribute("aria-expanded", "false");
-        menuButton.setAttribute("aria-label", "Open navigation");
-        nav.classList.remove("is-open");
-      }
+document.querySelectorAll("[data-social]").forEach((link) => {
+  const platform = link.dataset.social;
+  const url = SOCIAL_LINKS[platform];
+  if (url && !url.includes("REPLACE_WITH_ACCOUNT")) {
+    link.href = url;
+  } else {
+    link.href = "#coming-soon";
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      alert("Please add the real " + platform + " profile URL in script.js before publishing.");
     });
   }
+});
 
-  const year = document.querySelector("#year");
-  if (year) year.textContent = String(new Date().getFullYear());
-})();
+const menuButton = document.querySelector(".menu-toggle");
+const mobileNav = document.querySelector(".mobile-nav");
+menuButton.addEventListener("click", () => {
+  const isOpen = menuButton.getAttribute("aria-expanded") === "true";
+  menuButton.setAttribute("aria-expanded", String(!isOpen));
+  menuButton.setAttribute("aria-label", isOpen ? "Open navigation" : "Close navigation");
+  mobileNav.classList.toggle("open", !isOpen);
+});
+mobileNav.querySelectorAll("a").forEach((item) => {
+  item.addEventListener("click", () => {
+    mobileNav.classList.remove("open");
+    menuButton.setAttribute("aria-expanded", "false");
+    menuButton.setAttribute("aria-label", "Open navigation");
+  });
+});
